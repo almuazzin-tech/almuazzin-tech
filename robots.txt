@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# Replace this placeholder with your actual Render URL or custom domain after deployment.
+Sitemap: https://YOUR-RENDER-SITE.onrender.com/sitemap.xml
