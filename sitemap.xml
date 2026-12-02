@@ -1,13 +1,30 @@
-<?xml version="1.0" encoding="UTF-8"?>
+
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Replace https://YOUR-RENDER-SITE.onrender.com with your deployed URL. -->
-  <url><loc>https://YOUR-RENDER-SITE.onrender.com/</loc></url>
-  <url><loc>https://YOUR-RENDER-SITE.onrender.com/services</loc></url>
-  <url><loc>https://YOUR-RENDER-SITE.onrender.com/projects</loc></url>
-  <url><loc>https://YOUR-RENDER-SITE.onrender.com/about</loc></url>
-  <url><loc>https://YOUR-RENDER-SITE.onrender.com/founder</loc></url>
-  <url><loc>https://YOUR-RENDER-SITE.onrender.com/contact</loc></url>
-  <url><loc>https://YOUR-RENDER-SITE.onrender.com/start-a-project</loc></url>
-  <url><loc>https://YOUR-RENDER-SITE.onrender.com/privacy</loc></url>
-  <url><loc>https://YOUR-RENDER-SITE.onrender.com/terms</loc></url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/</loc>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/services</loc>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/projects</loc>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/about</loc>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/founder</loc>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/contact</loc>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/start-a-project</loc>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/privacy</loc>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/terms</loc>
+  </url>
 </urlset>
