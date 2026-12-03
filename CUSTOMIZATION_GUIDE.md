@@ -60,3 +60,10 @@ photos: [
 ```
 
 Use image files you own or have permission to publish. The Founder page gallery now automatically includes the main founder portrait first, followed by every image listed in `founder.photos`. Add at least one extra image entry to display multiple distinct photographs; the website cannot create additional real photographs from the existing single portrait.
+
+## After you edit content (important)
+Pages are prerendered for search engines. After changing `js/site-config.js`, `js/site-data.js` or any page file, run
+`node scripts/prerender.mjs` (Netlify does this automatically on deploy, see `PRERENDERING.md`).
+
+Official contact values live in `js/site-config.js`: `contact.phone` (display), `contact.phoneLink` (tel: link),
+`contact.whatsappNumber`, `contact.email` and `coordinates` (map links and structured data).

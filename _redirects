@@ -1,1 +1,5 @@
-/*    /index.html   200
+# Netlify redirects.
+# Every public route has its own prerendered HTML file (see scripts/prerender.mjs), so no catch-all
+# "/*  /index.html  200" rewrite is used: unknown URLs get the real 404.html with a 404 status.
+# Add permanent redirects for old addresses below, for example:
+# /old-page   /new-page   301

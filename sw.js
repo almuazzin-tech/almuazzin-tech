@@ -1,5 +1,5 @@
 /* Almuazzin Tech static PWA service worker. No API or private data is cached. */
-const BUILD = '2026-12-02-static-5'; // Bump this value whenever you publish a new service-worker version.
+const BUILD = '2026-12-03-prerender-1'; // Bump this value whenever you publish a new service-worker version.
 const CACHE = `almuazzin-static-${BUILD}`;
 const SHELL = [
   '/', '/index.html', '/offline.html', '/manifest.webmanifest', '/favicon.png', '/apple-touch-icon.png',
@@ -36,17 +36,16 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
+    // Each page is its own prerendered HTML file: cache it under its own URL, never under another page's.
     event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
       try {
         const response = await fetch(request);
-        if (response.ok) {
-          const cache = await caches.open(CACHE);
-          await cache.put('/index.html', response.clone());
-        }
+        if (response.ok) await cache.put(request, response.clone());
         return response;
       } catch {
-        const cache = await caches.open(CACHE);
-        return (await cache.match('/index.html')) || (await cache.match('/offline.html')) || Response.error();
+        // Offline: the same page if it was visited, otherwise the cached home shell (the router renders the URL), then offline.html.
+        return (await cache.match(request)) || (await cache.match('/')) || (await cache.match('/offline.html')) || Response.error();
       }
     })());
     return;

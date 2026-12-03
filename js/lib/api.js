@@ -3,6 +3,12 @@ import { SERVICES, PROJECTS, PROJECT_CATEGORIES } from '../site-data.js';
 
 const config = () => window.SITE_CONFIG || {};
 const lines = (value) => Array.isArray(value) ? value : String(value || '').split(/\r?\n/).map((s) => s.replace(/^\s*[-•]\s*/, '').trim()).filter(Boolean);
+const digits = (v) => String(v || '').replace(/[^\d+]/g, '');
+const mapsUrl = () => {
+  const g = config().coordinates || {};
+  if (g.lat && g.lng) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${g.lat},${g.lng}`)}`;
+  return config().location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(config().location)}` : null;
+};
 const whatsappUrl = () => {
   const c = config().contact || {};
   const number = String(c.whatsappNumber || '').replace(/\D/g, '');
@@ -17,12 +23,14 @@ export function getSite() {
     hero_headline: c.heroHeadline || '',
     hero_description: c.heroDescription || '',
     location: c.location || '',
+    maps_url: mapsUrl(),
     footer_text: c.footerText || '',
     seo_title: c.seo?.title || '',
     seo_description: c.seo?.description || '',
     contact: {
       email: c.contact?.email || null,
       phone: c.contact?.phone || null,
+      phone_link: c.contact?.phoneLink || digits(c.contact?.phone) || null,
       whatsapp_url: whatsappUrl()
     },
     socials: Object.entries(c.socials || {}).filter(([, url]) => /^https:\/\//i.test(url || '')).map(([key, url]) => ({
@@ -45,7 +53,8 @@ function founderData() {
     interests: lines(f.interests), links: Array.isArray(f.links) ? f.links : [],
     photo: f.photo ? { src: f.photo } : null, photo_alt: f.photoAlt || f.name || 'Founder',
     photos: Array.isArray(f.photos) ? f.photos.filter((p) => p && p.src).map((p) => ({
-      src: p.src, alt: p.alt || f.photoAlt || f.name || 'Founder', caption: p.caption || ''
+      src: p.src, alt: p.alt || f.photoAlt || f.name || 'Founder', caption: p.caption || '',
+      width: Number(p.width) || 960, height: Number(p.height) || 720, position: /^[a-z0-9% .-]{1,30}$/i.test(p.position || '') ? p.position : ''
     })) : [], has_cv: Boolean(f.cvPublished && f.cvUrl), cv_url: f.cvPublished && f.cvUrl ? f.cvUrl : ''
   };
 }

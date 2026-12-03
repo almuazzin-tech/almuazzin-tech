@@ -4,7 +4,7 @@ import { $, setHTML } from './dom.js';
 import { reveal } from './reveal.js';
 import { setSeo } from './seo.js';
 
-const ROUTES = [
+export const ROUTES = [
   ['/', () => import('../pages/home.js')],
   ['/services', () => import('../pages/services.js')],
   ['/services/:slug', () => import('../pages/service-detail.js')],
@@ -20,7 +20,7 @@ const ROUTES = [
   ['/500', () => import('../pages/errors.js').then((m) => ({ default: () => m.errorPage(500) }))],
 ];
 
-function match(pattern, path) {
+export function match(pattern, path) {
   const a = pattern.split('/').filter(Boolean), b = path.split('/').filter(Boolean);
   if (a.length !== b.length) return null;
   const params = {};
@@ -64,7 +64,9 @@ async function render() {
 
   const main = $('#main'), bar = $('#progress');
   bar.className = 'progress run';
-  let loader = setTimeout(() => { main.innerHTML = '<div class="spin-wrap"><span class="spinner" role="status" aria-label="Loading"></span></div>'; }, 200);
+  // Prerendered HTML for exactly this URL is already in <main>: keep it and only attach behaviour.
+  const hydrate = first && document.body.dataset.prerendered === p && !location.search && !!main.firstElementChild;
+  let loader = hydrate ? 0 : setTimeout(() => { main.innerHTML = '<div class="spin-wrap"><span class="spinner" role="status" aria-label="Loading"></span></div>'; }, 200);
   let result;
   try {
     let hit = null;
@@ -80,7 +82,8 @@ async function render() {
   }
   clearTimeout(loader);
   if (my !== token) return;                     // a newer navigation superseded this one
-  main.innerHTML = result.html.toString();
+  if (!hydrate) main.innerHTML = result.html.toString();
+  delete document.body.dataset.prerendered;
   setSeo(result);
   result.mount?.(main);
   reveal(main);

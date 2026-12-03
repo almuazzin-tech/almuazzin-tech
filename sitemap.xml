@@ -1,30 +1,55 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://almuazzin-tech.netlify.app/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://almuazzin-tech.netlify.app/services</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/services/web-application-development</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/services/business-management-systems</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/services/e-commerce-websites-marketplaces</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://almuazzin-tech.netlify.app/services/website-development</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://almuazzin-tech.netlify.app/projects</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://almuazzin-tech.netlify.app/about</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://almuazzin-tech.netlify.app/founder</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://almuazzin-tech.netlify.app/contact</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://almuazzin-tech.netlify.app/start-a-project</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://almuazzin-tech.netlify.app/privacy</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://almuazzin-tech.netlify.app/terms</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

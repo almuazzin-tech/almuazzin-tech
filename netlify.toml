@@ -1,0 +1,11 @@
+# Netlify settings for the Almuazzin Tech static website.
+[build]
+  publish = "."
+  # Regenerates the prerendered HTML and sitemap.xml from the site's own pages and data on every deploy.
+  # Needs no installs and no package.json. Remove this line if you prefer to commit the generated files yourself.
+  command = "node scripts/prerender.mjs"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
