@@ -45,36 +45,55 @@ export const PROJECTS = [
 {
     name: "Connecta",
     slug: "connecta",
-    category: "Digital Marketplace",
-    status: "In Development",
-    featured: true,
 
-    shortDescription:
-        "A Wi-Fi voucher marketplace connecting internet service providers with customers, making it easier to discover Wi-Fi locations, purchase internet plans and receive access vouchers online.",
+    type: "web-app",
+    category: {
+        name: "Digital Marketplace",
+        slug: "digital-marketplace"
+    },
+    status: "in-progress",
 
-    description:
-        "Connecta is a Wi-Fi voucher marketplace built to simplify how customers discover internet access and how providers manage their Wi-Fi businesses. Customers can explore Wi-Fi locations, select internet plans, purchase vouchers through Paystack and receive their access codes. Providers can manage locations, offers, voucher inventory, transactions and sales through dedicated dashboards.",
+    summary: "A Wi-Fi voucher marketplace connecting internet service providers with customers.",
 
-    problem:
-        "Wi-Fi providers need an organised way to manage locations, internet plans, voucher inventory and sales. Customers also need a convenient way to discover available Wi-Fi services and purchase access vouchers.",
+    description: "Connecta is a Wi-Fi voucher marketplace built to simplify how customers discover internet access and how providers manage their Wi-Fi businesses.",
 
-    solution:
-        "Connecta brings customers, Wi-Fi providers and platform administrators together in one platform, providing location discovery, online checkout, voucher management and business administration tools.",
+    problem: "Wi-Fi providers need an organised way to manage locations, internet plans, voucher inventory and sales.",
+
+    solution: "Connecta brings customers, Wi-Fi providers and platform administrators together in one platform.",
 
     features: [
-        "Wi-Fi location discovery and search",
-        "Internet plans and multiple voucher purchases",
-        "Paystack payment integration",
-        "Server-side payment verification",
-        "Automatic voucher reservation and delivery",
-        "Voucher inventory management and CSV imports",
-        "Provider dashboards and sales analytics",
-        "Transaction management and CSV exports",
-        "Staff and sub-owner management",
-        "QR-code posters for Wi-Fi locations",
-        "Customer purchase history and support",
-        "Administrative dashboard and refund management",
-        "Progressive Web App (PWA) support"
+        {
+            title: "Wi-Fi Location Discovery",
+            description: "Discover available Wi-Fi locations and explore their internet plans."
+        },
+        {
+            title: "Online Voucher Purchases",
+            description: "Purchase internet access vouchers through integrated checkout."
+        },
+        {
+            title: "Payment Verification",
+            description: "Verify payments securely before completing voucher delivery."
+        },
+        {
+            title: "Voucher Inventory Management",
+            description: "Manage voucher stock, imports and availability."
+        },
+        {
+            title: "Provider Dashboard",
+            description: "Manage locations, transactions and sales analytics."
+        },
+        {
+            title: "Staff Management",
+            description: "Manage staff and sub-owner access."
+        },
+        {
+            title: "QR Code Posters",
+            description: "Generate QR-code posters for Wi-Fi locations."
+        },
+        {
+            title: "Administrative Dashboard",
+            description: "Manage platform operations, transactions and refunds."
+        }
     ],
 
     technologies: [
@@ -88,11 +107,14 @@ export const PROJECTS = [
         "Paystack"
     ],
 
-    image: "/assets/images/connecta-homepage.png",
+    gallery: [
+        {
+            src: "/assets/images/connecta-homepage.png",
+            alt: "Connecta homepage showing the Wi-Fi voucher marketplace"
+        }
+    ],
 
-    liveUrl: "",
-    githubUrl: ""
+    live_url: "",
+    source_url: ""
 }
-
-
 ];
